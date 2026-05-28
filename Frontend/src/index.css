@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Custom CSS for Water Flow Animation */
+.water-tank {
+  position: relative;
+  background-color: #f3f4f6; /* Light gray background */
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+/* Realistic Water Animation */
+.water-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  /* Color aur height ab React component se dynamically change honge */
+  transition: height 1.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 1.5s ease; 
+}
+
+/* Front Wave */
+.water-fill::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 200%;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 40%;
+  animation: moveWave 4s linear infinite;
+}
+
+/* Back Wave (Thodi slow aur piche) */
+.water-fill::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -50%;
+  width: 200%;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 45%;
+  animation: moveWave 6s linear infinite reverse;
+}
+
+@keyframes moveWave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-25%); }
+}
+
+
+
+
+/* --- GLOBAL DARK MODE OVERRIDES --- */
+html.dark body {
+  background-color: #0f172a; /* Slate 900 */
+}
+
+html.dark .bg-gray-50, 
+html.dark .bg-white {
+  background-color: #1e293b !important; /* Slate 800 */
+  border-color: #334155 !important;
+  color: #f8fafc;
+}
+
+/* Text colors fix for dark mode */
+html.dark .text-gray-900, 
+html.dark .text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-gray-700, 
+html.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Sub-boxes inside cards */
+html.dark .bg-gray-100 {
+  background-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+/* Modal/Popup Background */
+html.dark .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
