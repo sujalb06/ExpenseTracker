@@ -22,7 +22,7 @@ const Signup = () => {
     
     try {
       // 1. Sending a POST request with the form data to our backend API
-      const response = await axios.post('http://localhost:5000/api/auth/signup', formData);
+      const response = await axios.post('https://expensetracker-emxc.onrender.com/api/auth/signup', formData);
       
       console.log("Registration Successful:", response.data);
       

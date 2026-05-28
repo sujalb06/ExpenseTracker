@@ -43,7 +43,7 @@ const Profile = () => {
     try {
       const token = localStorage.getItem('token');
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const { data } = await axios.get('http://localhost:5000/api/expenses', config);
+      const { data } = await axios.get('https://expensetracker-emxc.onrender.com/api/expenses', config);
 
       // Extract Year-Month combinations from expense dates
       const monthsMap = data.map(exp => {
@@ -89,7 +89,7 @@ const Profile = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.put('http://localhost:5000/api/auth/profile', formData, { headers: { Authorization: `Bearer ${token}` } });
+      const response = await axios.put('https://expensetracker-emxc.onrender.com/api/auth/profile', formData, { headers: { Authorization: `Bearer ${token}` } });
       const updatedUserInfo = { ...JSON.parse(localStorage.getItem('userInfo')), ...response.data };
       localStorage.setItem('userInfo', JSON.stringify(updatedUserInfo));
       setMessage('Settings updated successfully! ✅');
@@ -115,7 +115,7 @@ const Profile = () => {
     try {
       const token = localStorage.getItem('token');
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const { data } = await axios.get('http://localhost:5000/api/expenses', config);
+      const { data } = await axios.get('https://expensetracker-emxc.onrender.com/api/expenses', config);
 
       // Split the selected "YYYY-MM" string to filter data
       const [year, month] = selectedMonth.split('-');
@@ -247,4 +247,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default Profile; 

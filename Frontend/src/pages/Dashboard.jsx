@@ -20,7 +20,7 @@ const Dashboard = () => {
       const token = localStorage.getItem('token');
       if (!token) return navigate('/login');
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const response = await axios.get('http://localhost:5000/api/expenses', config);
+      const response = await axios.get('https://expensetracker-emxc.onrender.com/api/expenses', config);
       setExpenses(response.data);
     } catch (error) {
       if (error.response?.status === 401) {
@@ -36,7 +36,7 @@ const Dashboard = () => {
       try {
         const token = localStorage.getItem('token');
         const config = { headers: { Authorization: `Bearer ${token}` } };
-        await axios.delete(`http://localhost:5000/api/expenses/${id}`, config);
+        await axios.delete(`https://expensetracker-emxc.onrender.com/api/expenses/${id}`, config);
         setExpenses(expenses.filter((exp) => exp._id !== id));
         setSelectedExpense(null); 
       } catch (error) {

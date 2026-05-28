@@ -29,7 +29,7 @@ const EditExpense = () => {
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
       // NAYA: axios.put use kar rahe hain update karne ke liye
-      await axios.put(`http://localhost:5000/api/expenses/${expenseToEdit._id}`, expenseData, config);
+      await axios.put(`https://expensetracker-emxc.onrender.com/api/expenses/${expenseToEdit._id}`, expenseData, config);
       navigate('/');
     } catch (error) {
       alert(`Failed to update expense`);

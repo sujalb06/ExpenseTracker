@@ -24,7 +24,7 @@ const AddExpense = () => {
       const token = localStorage.getItem('token');
       const config = { headers: { Authorization: `Bearer ${token}` } };
 
-      await axios.post('http://localhost:5000/api/expenses', expenseData, config);
+      await axios.post('https://expensetracker-emxc.onrender.com/api/expenses', expenseData, config);
       navigate('/');
     } catch (error) {
       const errorMsg = error.response ? error.response.data.message : error.message;
