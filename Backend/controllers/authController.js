@@ -1,6 +1,5 @@
 import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
-// bcrypt is imported here to compare the plain text password with the hashed one in the DB
 import bcrypt from 'bcrypt';
 
 // Helper function to generate a JWT token
@@ -34,6 +33,9 @@ export const registerUser = async (req, res) => {
         name: user.name,
         email: user.email,
         profileType: user.profileType,
+        monthlyIncome: user.monthlyIncome || 0,
+        savingTarget: user.savingTarget || 0,
+        renewDate: user.renewDate || 1,
         token: generateToken(user._id),
       });
     } else {
@@ -50,21 +52,19 @@ export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // 1. Check if the user exists in our database
     const user = await User.findOne({ email });
 
-    // 2. If user exists, compare the entered password with the hashed password in DB
     if (user && (await bcrypt.compare(password, user.password))) {
-      // 3. Passwords match! Send back the user info and a new token
       res.json({
         _id: user._id,
         name: user.name,
         email: user.email,
-        profileType: user.profileType,
-        token: generateToken(user._id),
+        monthlyIncome: user.monthlyIncome || 0,   // FIX: ab income aayegi
+        savingTarget: user.savingTarget || 0,     // FIX: target aayega
+        renewDate: user.renewDate || 1,           // FIX: renewDate aayega
+        token: generateToken(user._id),           // FIX: generateToken call kiya
       });
     } else {
-      // 4. Invalid email or password
       res.status(401).json({ message: 'Invalid email or password' });
     }
   } catch (error) {
@@ -72,30 +72,26 @@ export const loginUser = async (req, res) => {
   }
 };
 
-
-// @desc    Update user profile (Income & Target)
+// @desc    Update user profile (Income, Target, RenewDate)
 // @route   PUT /api/auth/profile
 // @access  Private
-// Technical Note: This function allows partial updates to the User document in MongoDB
 export const updateUserProfile = async (req, res) => {
   try {
-    // 1. Fetch the user directly from the database using the ID provided by the auth middleware
     const user = await User.findById(req.user._id);
 
     if (user) {
-      // 2. Update fields if new data is provided in the request, otherwise retain the existing data
       user.monthlyIncome = req.body.monthlyIncome || user.monthlyIncome;
       user.savingTarget = req.body.savingTarget || user.savingTarget;
+      user.renewDate = req.body.renewDate || user.renewDate;  // FIX: renewDate ab save hoga
 
-      // 3. Save the modified document back to MongoDB
       const updatedUser = await user.save();
 
-      // 4. Send the updated document details back to the client
       res.json({
         _id: updatedUser._id,
         name: updatedUser.name,
         monthlyIncome: updatedUser.monthlyIncome,
         savingTarget: updatedUser.savingTarget,
+        renewDate: updatedUser.renewDate,          // FIX: response mein bhi bheja
       });
     } else {
       res.status(404).json({ message: 'User not found' });
